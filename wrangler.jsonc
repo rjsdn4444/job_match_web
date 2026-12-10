@@ -13,8 +13,7 @@
     {
       "binding": "DB",
       "database_name": "pr_jobs",
-      // `npx wrangler d1 create pr_jobs` 결과의 database_id 로 바꾼다.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "f9207bdf-3f62-411c-b095-26a6e069dfbe",
       "migrations_dir": "migrations"
     }
   ],
@@ -25,11 +24,11 @@
     // access: Cloudflare Access 토큰 검증 (운영). dev 는 .dev.vars 에서만 켠다.
     "AUTH_MODE": "access",
     // 예: myteam.cloudflareaccess.com
-    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_TEAM_DOMAIN": "weathered-recipe-869e.cloudflareaccess.com",
     // Access 애플리케이션의 Application Audience (AUD) 태그
-    "ACCESS_AUD": "",
+    "ACCESS_AUD": "f093a87a4d4f0295e52b7663126ec37a756c9b084d240d60c22ca28990dfbca8",
     // 로그인 허용 이메일 (쉼표 구분). Access 정책과 같게 맞춘다.
-    "ALLOWED_EMAILS": "",
+    "ALLOWED_EMAILS": "rjsdn4444@gmail.com",
     "WORKSPACE_NAME": "PR 채용"
   }
 }
