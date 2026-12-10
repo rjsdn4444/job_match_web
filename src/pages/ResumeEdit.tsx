@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import type { Attachment, Resume, ResumeContent, ResumeVersion } from "../../shared/types";
 import { api, fmtDate } from "../api";
 import Attachments from "../components/Attachments";
-import { Card, ConfirmButton, DocBadge, ErrorBox, LinesInput } from "../components/ui";
+import { Card, ConfirmButton, DocBadge, ErrorBox, LinesInput, BackLink } from "../components/ui";
 import { saveStateLabel, useAutosave, useFetch } from "../hooks";
 
 interface Data {
@@ -109,6 +109,7 @@ export default function ResumeEdit() {
 
   return (
     <div className="page">
+      <BackLink to="/resumes" label="이력서" />
       <div className="page-head">
         <div>
           <input

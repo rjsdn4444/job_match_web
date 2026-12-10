@@ -2,6 +2,9 @@ export default function Login({ error }: { error: string | null }) {
   return (
     <div className="login">
       <div className="login-box">
+        <span className="mark" aria-hidden="true">
+          PR
+        </span>
         <h1>PR 채용 관리</h1>
         <p>허용된 이메일로만 로그인할 수 있습니다. 이메일로 받은 일회용 코드를 입력하면 들어갈 수 있어요.</p>
         {error && <div className="error">{error}</div>}

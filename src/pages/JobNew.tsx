@@ -2,7 +2,7 @@ import { type FormEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { COMPANY_SIZE_LABELS, COMPANY_SIZES, DEADLINE_TYPE_LABELS, DEADLINE_TYPES } from "../../shared/types";
 import { api, kstLocalToIso } from "../api";
-import { Card, ErrorBox, LinesInput } from "../components/ui";
+import { Card, ErrorBox, LinesInput, BackLink } from "../components/ui";
 
 export default function JobNew() {
   const nav = useNavigate();
@@ -50,6 +50,7 @@ export default function JobNew() {
 
   return (
     <div className="page narrow">
+      <BackLink to="/jobs" label="공고" />
       <div className="page-head">
         <h1>공고 직접 추가</h1>
       </div>

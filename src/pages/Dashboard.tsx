@@ -30,8 +30,9 @@ function JobRows({ rows, empty }: { rows: Row[]; empty: string }) {
       {rows.map((r) => (
         <li key={r.id}>
           <Link to={`/jobs/${r.id}`}>
-            <span className="row-main">
-              <strong>{r.company_name}</strong> {r.title}
+            <span className="row-main stack">
+              <strong>{r.company_name}</strong>
+              <span className="muted">{r.title}</span>
             </span>
             <span className="row-side">
               <Score score={r.fit_score} rank={r.fit_rank} />
@@ -50,13 +51,13 @@ export default function Dashboard() {
   return (
     <div className="page">
       <div className="page-head">
-        <h1>대시보드</h1>
+        <h1>홈</h1>
         <span className="muted">{fmtDate(new Date().toISOString())} 기준</span>
       </div>
       <ErrorBox error={error} />
       {data && (
         <>
-          <div className="stat-row">
+          <div className="stat-row" aria-label="단계별 지원 건수">
             {STAGES.map((s) => (
               <Link key={s} to={`/jobs?stage=${s}`} className="stat">
                 <span>{STAGE_LABELS[s]}</span>

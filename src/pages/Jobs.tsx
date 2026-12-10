@@ -30,9 +30,9 @@ export default function Jobs() {
         <label>
           정렬
           <select value={sort} onChange={(e) => set("sort", e.target.value)}>
-            <option value="fit">적합도 높은 순</option>
-            <option value="deadline">마감 빠른 순</option>
-            <option value="recent">최근 등록 순</option>
+            <option value="fit">적합도순</option>
+            <option value="deadline">마감 임박순</option>
+            <option value="recent">최근 등록순</option>
           </select>
         </label>
         <label>
@@ -57,9 +57,11 @@ export default function Jobs() {
             ))}
           </select>
         </label>
-        <label>
+        <label className="search">
           검색
           <input
+            type="search"
+            enterKeyHint="search"
             defaultValue={params.get("q") ?? ""}
             placeholder="회사명·제목"
             onKeyDown={(e) => e.key === "Enter" && set("q", (e.target as HTMLInputElement).value)}

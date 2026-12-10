@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { DocStatus, Stage } from "../../shared/types";
 import { fmtDate } from "../api";
-import { Card, DDay, DocBadge, ErrorBox, StageBadge } from "../components/ui";
+import { Card, DDay, DocBadge, ErrorBox, StageBadge, DocTabs } from "../components/ui";
 import { useFetch } from "../hooks";
 
 interface Item {
@@ -26,6 +26,7 @@ export default function CoverLetters() {
       <div className="page-head">
         <h1>자기소개서</h1>
       </div>
+      <DocTabs current="cover-letters" />
       <ErrorBox error={error} />
       <Card>
         {data && !data.cover_letters.length && (

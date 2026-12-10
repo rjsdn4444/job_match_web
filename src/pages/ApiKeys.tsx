@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ApiKeyInfo } from "../../shared/types";
 import { api, fmtDate } from "../api";
-import { Card, ConfirmButton, ErrorBox } from "../components/ui";
+import { Card, ConfirmButton, ErrorBox, BackLink } from "../components/ui";
 import { useFetch } from "../hooks";
 
 export default function ApiKeys() {
@@ -35,6 +35,7 @@ export default function ApiKeys() {
   const origin = window.location.origin;
   return (
     <div className="page narrow">
+      <BackLink to="/settings" label="설정" />
       <div className="page-head">
         <h1>API 키 관리</h1>
       </div>

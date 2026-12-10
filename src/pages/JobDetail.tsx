@@ -11,7 +11,7 @@ import {
 } from "../../shared/types";
 import { api, fmtDate } from "../api";
 import Attachments from "../components/Attachments";
-import { BulletList, Card, ConfirmButton, DDay, DocBadge, ErrorBox, Score, SizeBadge } from "../components/ui";
+import { BulletList, Card, ConfirmButton, DDay, DocBadge, ErrorBox, Score, SizeBadge, BackLink } from "../components/ui";
 import { saveStateLabel, useAutosave, useFetch } from "../hooks";
 
 interface Detail {
@@ -114,6 +114,7 @@ export default function JobDetail() {
 
   return (
     <div className="page">
+      <BackLink to="/jobs" label="공고" />
       {notice && <div className="notice">{notice}</div>}
       <div className="detail">
         <div className="detail-main">

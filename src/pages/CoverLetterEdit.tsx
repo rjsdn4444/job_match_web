@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { type CoverLetter, countChars } from "../../shared/types";
 import { api, fmtDate } from "../api";
-import { Card, ConfirmButton, DocBadge, ErrorBox } from "../components/ui";
+import { Card, ConfirmButton, DocBadge, ErrorBox, BackLink } from "../components/ui";
 import { saveStateLabel, useAutosave, useFetch } from "../hooks";
 
 interface DraftItem {
@@ -82,6 +82,7 @@ export default function CoverLetterEdit() {
 
   return (
     <div className="page narrow">
+      <BackLink to="/cover-letters" label="자기소개서" />
       <div className="page-head">
         <div>
           <h1>{cl.company_name} 자기소개서</h1>

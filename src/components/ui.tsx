@@ -7,7 +7,9 @@ import {
   STAGE_LABELS,
   type Stage,
 } from "../../shared/types";
+import { Link } from "react-router-dom";
 import { dday, ddayLabel } from "../api";
+import { Icon } from "./icons";
 
 export function StageBadge({ stage }: { stage: Stage }) {
   return <span className={`badge stage-${stage}`}>{STAGE_LABELS[stage]}</span>;
@@ -34,7 +36,7 @@ export function Score({ score, rank }: { score: number | null; rank?: number | n
   return (
     <span className={`score ${cls}`} title={rank ? `그날 순위 ${rank}위` : undefined}>
       {score}
-      {rank ? <small> · {rank}위</small> : null}
+      {rank ? <small>{rank}위</small> : null}
     </span>
   );
 }
@@ -146,5 +148,29 @@ export function ConfirmButton({
         취소
       </button>
     </span>
+  );
+}
+
+/** 상세 화면 맨 위 '뒤로' (휴대폰 앱의 뒤로 버튼처럼) */
+export function BackLink({ to, label }: { to: string; label: string }) {
+  return (
+    <Link className="back" to={to}>
+      <Icon name="back" size={20} />
+      {label}
+    </Link>
+  );
+}
+
+/** 휴대폰 '서류' 탭 안에서 이력서 ↔ 자기소개서 전환 */
+export function DocTabs({ current }: { current: "resumes" | "cover-letters" }) {
+  return (
+    <div className="segmented mobile-only" role="tablist" aria-label="서류 종류">
+      <Link role="tab" aria-selected={current === "resumes"} to="/resumes">
+        이력서
+      </Link>
+      <Link role="tab" aria-selected={current === "cover-letters"} to="/cover-letters">
+        자기소개서
+      </Link>
+    </div>
   );
 }

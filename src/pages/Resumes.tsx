@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { Resume } from "../../shared/types";
 import { api, fmtDate } from "../api";
-import { Card, DocBadge, ErrorBox } from "../components/ui";
+import { Card, DocBadge, ErrorBox, DocTabs } from "../components/ui";
 import { useFetch } from "../hooks";
 
 type Item = Omit<Resume, "content"> & { job_posting_id: string | null };
@@ -29,6 +29,7 @@ export default function Resumes() {
       <div className="page-head">
         <h1>이력서</h1>
       </div>
+      <DocTabs current="resumes" />
       <ErrorBox error={error ?? err} />
       <Card title="기본 이력서">
         {data && !baseId && (
