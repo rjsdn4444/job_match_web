@@ -1,0 +1,35 @@
+{
+  // PR 채용 관리 앱 — 하나의 Worker가 화면(정적 자산)과 /api/* 를 함께 처리한다.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pr-job-manager",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pr_jobs",
+      // `npx wrangler d1 create pr_jobs` 결과의 database_id 로 바꾼다.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "pr-job-files" }
+  ],
+  "vars": {
+    // access: Cloudflare Access 토큰 검증 (운영). dev 는 .dev.vars 에서만 켠다.
+    "AUTH_MODE": "access",
+    // 예: myteam.cloudflareaccess.com
+    "ACCESS_TEAM_DOMAIN": "",
+    // Access 애플리케이션의 Application Audience (AUD) 태그
+    "ACCESS_AUD": "",
+    // 로그인 허용 이메일 (쉼표 구분). Access 정책과 같게 맞춘다.
+    "ALLOWED_EMAILS": "",
+    "WORKSPACE_NAME": "PR 채용"
+  }
+}

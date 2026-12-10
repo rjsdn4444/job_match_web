@@ -1,0 +1,4 @@
+# 로컬 개발 전용. `cp .dev.vars.example .dev.vars` 후 사용. 운영에는 절대 넣지 않는다.
+AUTH_MODE=dev
+DEV_USER_EMAIL=me@example.com
+ALLOWED_EMAILS=me@example.com,partner@example.com
