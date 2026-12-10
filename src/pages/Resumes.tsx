@@ -9,7 +9,7 @@ type Item = Omit<Resume, "content"> & { job_posting_id: string | null };
 
 export default function Resumes() {
   const nav = useNavigate();
-  const { data, error } = useFetch<{ resumes: Item[] }>("/api/resumes");
+  const { data, error } = useFetch<{ resumes: Item[] }>("/api/resumes", { cache: true });
   const [err, setErr] = useState<string | null>(null);
   const base = data?.resumes.filter((r) => !r.application_id) ?? [];
   const copies = data?.resumes.filter((r) => r.application_id) ?? [];

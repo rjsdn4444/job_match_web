@@ -1,7 +1,8 @@
 import { type ComponentType, createContext, useContext, useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import type { Me } from "../shared/types";
-import { api } from "./api";
+import { ApiError, api } from "./api";
+import { clearCache, prefetch, readCache, writeCache } from "./hooks";
 import ApiKeys from "./pages/ApiKeys";
 import Applications from "./pages/Applications";
 import CoverLetterEdit from "./pages/CoverLetterEdit";
@@ -49,18 +50,36 @@ function isTabActive(path: string, t: (typeof TABS)[number]) {
 }
 
 export default function App() {
-  const [me, setMe] = useState<Me | null>(null);
+  // 지난번 로그인 정보가 있으면 바로 화면을 그리고, 확인은 페이지 데이터와 동시에 한다.
+  const [me, setMe] = useState<Me | null>(() => readCache<Me>("/api/me"));
   const [authError, setAuthError] = useState<string | null>(null);
-  const [checked, setChecked] = useState(false);
+  const [checked, setChecked] = useState(() => me !== null);
   const location = useLocation();
 
   useEffect(() => {
     api
       .get<Me>("/api/me")
-      .then((m) => setMe(m))
-      .catch((e: Error) => setAuthError(e.message))
+      .then((m) => {
+        writeCache("/api/me", m);
+        setMe(m);
+        // 다른 탭 데이터를 미리 받아 둔다 (탭을 누르면 바로 보이게)
+        prefetch(["/api/dashboard", "/api/jobs?sort=fit", "/api/jobs?sort=deadline&include_closed=1", "/api/resumes", "/api/cover-letters"]);
+      })
+      .catch((e: Error) => {
+        // 로그인이 만료되면 Access가 로그인 페이지로 돌려보내 fetch 자체가 실패한다(상태 코드 없음).
+        // 인터넷이 끊긴 경우만 보던 화면을 그대로 두고, 나머지는 로그인 화면으로.
+        const authProblem = e instanceof ApiError ? e.status === 401 || e.status === 403 : navigator.onLine;
+        if (authProblem) {
+          clearCache();
+          setMe(null);
+        }
+        setAuthError(e.message);
+      })
       .finally(() => setChecked(true));
-    const onAuth = () => setMe(null);
+    const onAuth = () => {
+      clearCache();
+      setMe(null);
+    };
     window.addEventListener("auth-required", onAuth);
     return () => window.removeEventListener("auth-required", onAuth);
   }, []);

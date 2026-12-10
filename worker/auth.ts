@@ -96,7 +96,18 @@ export async function sessionAuth(req: Request, env: Env): Promise<SessionCtx> {
   if (!allowed.includes(email)) throw new HttpError(403, "허용되지 않은 이메일입니다.");
 
   const db = env.DB;
-  let user = await db.prepare("SELECT id FROM users WHERE email = ?").bind(email).first<{ id: string }>();
+  // 대부분의 요청은 이미 가입된 사용자: 사용자와 workspace를 쿼리 한 번으로 찾는다 (DB 왕복 1회).
+  const known = await db
+    .prepare(
+      `SELECT u.id AS user_id,
+              (SELECT m.workspace_id FROM workspace_members m WHERE m.user_id = u.id ORDER BY m.created_at LIMIT 1) AS workspace_id
+         FROM users u WHERE u.email = ?`,
+    )
+    .bind(email)
+    .first<{ user_id: string; workspace_id: string | null }>();
+  if (known?.workspace_id) return { kind: "session", userId: known.user_id, email, workspaceId: known.workspace_id };
+
+  let user = known ? { id: known.user_id } : null;
   if (!user) {
     user = { id: uuid() };
     await db

@@ -20,7 +20,7 @@ interface Item {
 }
 
 export default function CoverLetters() {
-  const { data, error } = useFetch<{ cover_letters: Item[] }>("/api/cover-letters");
+  const { data, error } = useFetch<{ cover_letters: Item[] }>("/api/cover-letters", { cache: true });
   return (
     <div className="page">
       <div className="page-head">

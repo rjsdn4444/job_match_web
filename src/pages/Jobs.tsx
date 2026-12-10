@@ -9,7 +9,7 @@ export default function Jobs() {
   const sort = params.get("sort") ?? "fit";
   const query = new URLSearchParams(params);
   if (!query.get("sort")) query.set("sort", "fit");
-  const { data, error, loading } = useFetch<{ jobs: JobListItem[] }>(`/api/jobs?${query}`);
+  const { data, error, loading } = useFetch<{ jobs: JobListItem[] }>(`/api/jobs?${query}`, { cache: true });
 
   const set = (k: string, v: string) => {
     const p = new URLSearchParams(params);

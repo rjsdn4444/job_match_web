@@ -9,7 +9,7 @@ const PRE_SUBMIT: Stage[] = ["reviewing", "preparing", "on_hold"];
 
 /** 지원 현황 칸반: 카드를 다른 칸으로 끌어 놓으면 단계가 바뀐다. */
 export default function Applications() {
-  const { data, error, setData, reload } = useFetch<{ jobs: JobListItem[] }>("/api/jobs?sort=deadline&include_closed=1");
+  const { data, error, setData, reload } = useFetch<{ jobs: JobListItem[] }>("/api/jobs?sort=deadline&include_closed=1", { cache: true });
   const [dragId, setDragId] = useState<string | null>(null);
   const [over, setOver] = useState<Stage | null>(null);
   const [pending, setPending] = useState<{ job: JobListItem; stage: Stage } | null>(null);

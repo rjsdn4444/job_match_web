@@ -47,7 +47,7 @@ function JobRows({ rows, empty }: { rows: Row[]; empty: string }) {
 }
 
 export default function Dashboard() {
-  const { data, error } = useFetch<Data>("/api/dashboard");
+  const { data, error } = useFetch<Data>("/api/dashboard", { cache: true });
   return (
     <div className="page">
       <div className="page-head">

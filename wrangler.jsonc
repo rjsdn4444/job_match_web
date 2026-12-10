@@ -28,7 +28,7 @@
     // Access 애플리케이션의 Application Audience (AUD) 태그
     "ACCESS_AUD": "f093a87a4d4f0295e52b7663126ec37a756c9b084d240d60c22ca28990dfbca8",
     // 로그인 허용 이메일 (쉼표 구분). Access 정책과 같게 맞춘다.
-    "ALLOWED_EMAILS": "rjsdn4444@gmail.com",
+    "ALLOWED_EMAILS": "rjsdn4444@gmail.com,choibohgum@gmail.com",
     "WORKSPACE_NAME": "PR 채용"
   }
 }
