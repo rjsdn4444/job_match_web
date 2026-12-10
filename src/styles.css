@@ -785,3 +785,88 @@ textarea.answer {
 .login-box h1 {
   margin-bottom: 12px;
 }
+
+/* ---- 휴대폰 ---- */
+@media (max-width: 700px) {
+  /* 상단 메뉴: 회사명 아래 한 줄로 6개 메뉴가 다 보이게 */
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 4px;
+    padding: 8px 8px 6px;
+  }
+  .brand {
+    padding-left: 4px;
+  }
+  .topbar nav {
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .topbar nav a {
+    padding: 6px 7px;
+    font-size: 0.88rem;
+  }
+  main {
+    padding: 12px;
+  }
+
+  /* 공고 목록: 표 대신 카드 */
+  .jobs-table thead {
+    display: none;
+  }
+  .jobs-table,
+  .jobs-table tbody {
+    display: block;
+  }
+  .jobs-table tr {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "score job job"
+      "score deadline stage";
+    gap: 4px 10px;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .jobs-table td {
+    padding: 0;
+    border: 0;
+  }
+  .jobs-table .c-score {
+    grid-area: score;
+    align-self: start;
+  }
+  .jobs-table .c-job {
+    grid-area: job;
+  }
+  .jobs-table .c-deadline {
+    grid-area: deadline;
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .jobs-table .c-stage {
+    grid-area: stage;
+    justify-self: end;
+  }
+  .jobs-table .c-created {
+    display: none;
+  }
+  .filters label {
+    min-width: 0;
+    flex: 1 1 140px;
+  }
+
+  /* 지원 현황: 옆으로 넘기지 않고 단계별로 위아래로 */
+  .kanban {
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+  }
+  .column {
+    min-height: 0;
+  }
+  .column-head {
+    padding-bottom: 6px;
+  }
+}

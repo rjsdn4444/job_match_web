@@ -49,7 +49,7 @@ export default function Applications() {
     <div className="page wide">
       <div className="page-head">
         <h1>지원 현황</h1>
-        <span className="muted small">카드를 끌어 다른 칸에 놓으면 단계가 바뀝니다. 마감된 공고도 함께 보입니다.</span>
+        <span className="muted small">카드를 다른 칸으로 끌거나 카드의 단계 메뉴를 바꾸면 단계가 바뀝니다. 마감된 공고도 함께 보입니다.</span>
       </div>
       <ErrorBox error={error ?? moveError} />
       {pending && (

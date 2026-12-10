@@ -78,7 +78,7 @@ export default function Jobs() {
       {loading && !data && <p className="muted">불러오는 중…</p>}
       {data && !data.jobs.length && <p className="muted">조건에 맞는 공고가 없습니다.</p>}
       {data && data.jobs.length > 0 && (
-        <table className="table">
+        <table className="table jobs-table">
           <thead>
             <tr>
               <th>적합도</th>
@@ -91,10 +91,10 @@ export default function Jobs() {
           <tbody>
             {data.jobs.map((j) => (
               <tr key={j.id}>
-                <td>
+                <td className="c-score">
                   <Score score={j.fit_score} rank={j.fit_rank} />
                 </td>
-                <td>
+                <td className="c-job">
                   <Link to={`/jobs/${j.id}`} className="job-cell">
                     <span className="company">
                       <strong>{j.company_name}</strong> <SizeBadge size={j.company_size} />
@@ -102,14 +102,14 @@ export default function Jobs() {
                     <span>{j.title}</span>
                   </Link>
                 </td>
-                <td>
+                <td className="c-deadline">
                   <DDay iso={j.deadline_at} type={j.deadline_type} />
                   <div className="muted small">{j.deadline_at ? fmtDate(j.deadline_at) : ""}</div>
                 </td>
-                <td>
+                <td className="c-stage">
                   <StageBadge stage={j.application.stage} />
                 </td>
-                <td className="muted small">{fmtDate(j.created_at)}</td>
+                <td className="c-created muted small">{fmtDate(j.created_at)}</td>
               </tr>
             ))}
           </tbody>
