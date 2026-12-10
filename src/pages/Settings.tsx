@@ -28,9 +28,11 @@ export default function Settings() {
         <dl className="facts">
           <dt>이메일</dt>
           <dd>{me.user.email}</dd>
-          <dt>표시 이름</dt>
-          <dd>
-            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={50} />{" "}
+          <dt>
+            <label htmlFor="display-name">표시 이름</label>
+          </dt>
+          <dd className="field-row">
+            <input id="display-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={50} />
             <button className="btn small" onClick={saveName}>
               저장
             </button>

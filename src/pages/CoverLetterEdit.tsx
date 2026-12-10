@@ -95,7 +95,7 @@ export default function CoverLetterEdit() {
           {locked ? (
             <DocBadge status="submitted" />
           ) : (
-            <select value={draft.status} onChange={(e) => setDraft({ ...draft, status: e.target.value as Draft["status"] })}>
+            <select aria-label="자기소개서 상태" value={draft.status} onChange={(e) => setDraft({ ...draft, status: e.target.value as Draft["status"] })}>
               <option value="draft">초안</option>
               <option value="ready">제출 준비 완료</option>
             </select>
@@ -112,10 +112,10 @@ export default function CoverLetterEdit() {
           actions={
             !locked && (
               <>
-                <button className="link" disabled={i === 0} onClick={() => move(i, -1)}>
+                <button className="link" aria-label={`문항 ${i + 1} 위로 옮기기`} disabled={i === 0} onClick={() => move(i, -1)}>
                   ↑
                 </button>
-                <button className="link" disabled={i === draft.items.length - 1} onClick={() => move(i, 1)}>
+                <button className="link" aria-label={`문항 ${i + 1} 아래로 옮기기`} disabled={i === draft.items.length - 1} onClick={() => move(i, 1)}>
                   ↓
                 </button>
                 <ConfirmButton
@@ -131,6 +131,7 @@ export default function CoverLetterEdit() {
           <div className="q-row">
             <textarea
               className="question"
+              aria-label={`문항 ${i + 1} 질문`}
               rows={2}
               value={it.question}
               disabled={locked}
@@ -151,6 +152,7 @@ export default function CoverLetterEdit() {
           </div>
           <textarea
             className="answer"
+            aria-label={`문항 ${i + 1} 답변`}
             rows={12}
             value={it.answer}
             disabled={locked}

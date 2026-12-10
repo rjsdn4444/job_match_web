@@ -112,8 +112,10 @@ export default function ResumeEdit() {
       <BackLink to="/resumes" label="이력서" />
       <div className="page-head">
         <div>
+          <h1 className="sr-only">{draft.title || "이력서"}</h1>
           <input
             className="title-input"
+            aria-label="이력서 제목"
             value={draft.title}
             disabled={locked}
             onChange={(e) => setDraft({ ...draft, title: e.target.value })}
@@ -139,7 +141,7 @@ export default function ResumeEdit() {
             </>
           ) : (
             <>
-              <select value={draft.status} onChange={(e) => setDraft({ ...draft, status: e.target.value as Draft["status"] })}>
+              <select aria-label="이력서 상태" value={draft.status} onChange={(e) => setDraft({ ...draft, status: e.target.value as Draft["status"] })}>
                 <option value="draft">초안</option>
                 <option value="ready">제출 준비 완료</option>
               </select>
@@ -156,7 +158,7 @@ export default function ResumeEdit() {
       <div className="detail">
         <div className="detail-main" key={rev}>
           <Card title="한 줄 소개">
-            <textarea rows={2} value={c.summary} disabled={locked} onChange={(e) => setC({ summary: e.target.value })} />
+            <textarea aria-label="한 줄 소개" rows={2} value={c.summary} disabled={locked} onChange={(e) => setC({ summary: e.target.value })} />
           </Card>
 
           <Card
@@ -232,14 +234,14 @@ export default function ResumeEdit() {
 
           <div className="grid2">
             <Card title="기술 (한 줄에 하나)">
-              <LinesInput value={c.skills} disabled={locked} onChange={(v) => setC({ skills: v })} />
+              <LinesInput label="기술" value={c.skills} disabled={locked} onChange={(v) => setC({ skills: v })} />
             </Card>
             <Card title="자격증 (한 줄에 하나)">
-              <LinesInput value={c.certifications} disabled={locked} onChange={(v) => setC({ certifications: v })} />
+              <LinesInput label="자격증" value={c.certifications} disabled={locked} onChange={(v) => setC({ certifications: v })} />
             </Card>
           </div>
           <Card title="링크 (포트폴리오, 기사 등 한 줄에 하나)">
-            <LinesInput value={c.links} disabled={locked} onChange={(v) => setC({ links: v })} />
+            <LinesInput label="링크" value={c.links} disabled={locked} onChange={(v) => setC({ links: v })} />
           </Card>
         </div>
 

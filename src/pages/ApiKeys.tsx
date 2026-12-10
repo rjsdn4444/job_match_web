@@ -41,8 +41,9 @@ export default function ApiKeys() {
       </div>
       <Card title="새 키 발급">
         <p className="muted small">키는 공고 저장(POST /api/ingest/jobs)만 할 수 있습니다. 원문은 발급 직후 한 번만 보여 줍니다.</p>
+        <label htmlFor="key-name">키 이름</label>
         <div className="inline">
-          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder="키 이름" />
+          <input id="key-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder="예: Muse 매일 아침 정리" />
           <button className="btn primary small" onClick={create}>
             발급
           </button>

@@ -78,8 +78,10 @@ export function LinesInput({
   placeholder,
   rows = 4,
   disabled,
+  label,
 }: {
   value: string[];
+  label?: string;
   onChange: (v: string[]) => void;
   placeholder?: string;
   rows?: number;
@@ -88,6 +90,7 @@ export function LinesInput({
   const [text, setText] = useState(value.join("\n"));
   return (
     <textarea
+      aria-label={label}
       rows={rows}
       value={text}
       placeholder={placeholder}
